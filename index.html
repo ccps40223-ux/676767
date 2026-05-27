@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Noto Sans TC', sans-serif;
+      background:#f3c71d;
+      color:#082c67;
+      overflow-x:hidden;
+    }
+
+    /* 背景紋理 */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 30%),
+      radial-gradient(circle at bottom left, rgba(255,255,255,0.12), transparent 25%);
+      z-index:-3;
+    }
+
+    /* 葉子裝飾 */
+    .leaf{
+      position:absolute;
+      left:-120px;
+      top:120px;
+      width:700px;
+      opacity:0.55;
+      transform:rotate(-8deg);
+      z-index:-1;
+    }
+
+    /* 導覽列 */
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      padding:28px 70px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(243,199,29,0.88);
+      backdrop-filter:blur(10px);
+      z-index:999;
+    }
+
+    .logo{
+      font-family:'Cormorant Garamond', serif;
+      font-size:52px;
+      color:#980000;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:40px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#082c67;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      opacity:0.6;
+    }
+
+    /* Hero 區 */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:90px;
+      padding:140px 80px 80px;
+      position:relative;
+      flex-wrap:wrap;
+    }
+
+    /* 藍色背景造型 */
+    .photo-bg{
+      width:500px;
+      height:680px;
+      background:#78c9ff;
+      border-radius:260px 260px 220px 220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 25px 60px rgba(0,0,0,0.18);
+    }
+
+    /* 個人照片 */
+    .photo-bg img{
+      width:88%;
+      height:88%;
+      object-fit:cover;
+      border-radius:220px;
+    }
+
+    /* 右側內容 */
+    .hero-content{
+      max-width:560px;
+    }
+
+    .hero-content h1{
+      font-family:'Cormorant Garamond', serif;
+      font-size:110px;
+      color:#980000;
+      line-height:0.9;
+      margin-bottom:18px;
+    }
+
+    .hero-content h2{
+      font-size:34px;
+      margin-bottom:28px;
+      color:#082c67;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      line-height:2;
+      margin-bottom:42px;
+      color:#173d7c;
+    }
+
+    /* 按鈕 */
+    .btn-group{
+      display:flex;
+      gap:22px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 34px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.35s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:#082c67;
+      color:white;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .btn-outline{
+      border:2px solid #082c67;
+      color:#082c67;
+    }
+
+    .btn-outline:hover{
+      background:#082c67;
+      color:white;
+    }
+
+    /* About */
+    .about{
+      padding:120px 80px;
+    }
+
+    .section-title{
+      font-family:'Cormorant Garamond', serif;
+      font-size:72px;
+      color:#980000;
+      margin-bottom:30px;
+    }
+
+    .about p{
+      max-width:850px;
+      line-height:2.2;
+      font-size:19px;
+      color:#173d7c;
+    }
+
+    /* Footer */
+    footer{
+      padding:40px;
+      text-align:center;
+      color:#173d7c;
+      font-size:14px;
+    }
+
+    /* 手機版 */
+    @media(max-width:950px){
+
+      nav{
+        padding:22px 30px;
+      }
+
+      .logo{
+        font-size:38px;
+      }
+
+      nav ul{
+        gap:18px;
+        font-size:14px;
+      }
+
+      .hero{
+        padding-top:150px;
+        gap:50px;
+      }
+
+      .photo-bg{
+        width:320px;
+        height:460px;
+      }
+
+      .hero-content{
+        text-align:center;
+      }
+
+      .hero-content h1{
+        font-size:72px;
+      }
+
+      .hero-content h2{
+        font-size:24px;
+      }
+
+      .btn-group{
+        justify-content:center;
+      }
+
+      .section-title{
+        font-size:52px;
+      }
+
+      .about{
+        padding:100px 40px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 裝飾葉子 -->
+  <img src="https://images.unsplash.com/photo-1524594154908-eddba9e7f055?q=80&w=1200&auto=format&fit=crop"
+       class="leaf">
+
+  <!-- 導覽列 -->
+  <nav>
+
+    <div class="logo">
+      Portfolio
+    </div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="work.pdf" target="_blank">Works</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+
+    <!-- 個人照片 -->
+    <div class="photo-bg">
+      <img src="me.jpg" alt="個人照片">
+    </div>
+
+    <!-- 內容 -->
+    <div class="hero-content">
+
+      <h1>Your Name</h1>
+
+      <h2>Visual Designer / Creative Portfolio</h2>
+
+      <p>
+        我是一位專注於視覺設計與創作的設計師，
+        喜歡結合品牌、插畫與數位媒體，
+        打造具有情感與辨識度的作品。
+      </p>
+
+      <div class="btn-group">
+
+        <a href="work.pdf" target="_blank" class="btn btn-primary">
+          查看作品集
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+          關於我
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+
+    <h2 class="section-title">
+      About Me
+    </h2>
+
+    <p>
+      這裡可以放置你的個人介紹內容，
+      例如你的學歷、經歷、技能與設計理念。
+      <br><br>
+
+      Skills：
+      Photoshop / Illustrator / Figma / UIUX / Motion Design
+      <br><br>
+
+      也可以加入你的聯絡方式、Instagram、
+      Behance 或其他作品平台連結。
+    </p>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Your Name Portfolio
+  </footer>
+
+</body>
+</html>
